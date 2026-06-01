@@ -9,7 +9,6 @@ canvas.height = window.innerHeight;
 const frameCount = 130;
 const frameName = index => (index + 1).toString().padStart(4, '0');
 const currentFrame = index => `animacion en png para pagina/${frameName(index)}.webp`;
-const fallbackFrame = index => `animacion en png para pagina/${frameName(index)}.png`;
 
 const images = [];
 const frames = {
@@ -18,11 +17,6 @@ const frames = {
 
 for (let i = 0; i < frameCount; i++) {
   const img = new Image();
-  img.onerror = () => {
-    if (img.dataset.fallbackLoaded === "true") return;
-    img.dataset.fallbackLoaded = "true";
-    img.src = fallbackFrame(i);
-  };
   img.src = currentFrame(i);
   images.push(img);
 }
