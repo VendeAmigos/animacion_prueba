@@ -8,7 +8,7 @@ canvas.height = window.innerHeight;
 
 const frameCount = 130;
 const currentFrame = index => (
-  `animacion en png para pagina/${(index + 1).toString().padStart(4, '0')}.png`
+  `animacion en webp para pagina/${(index + 1).toString().padStart(4, '0')}.webp`
 );
 
 const images = [];
