@@ -1,0 +1,39 @@
+---
+const { module, compact = false } = Astro.props;
+const alignClass = module.align === 'right' ? 'right-align' : module.align === 'center' ? 'center-align' : 'left-align';
+---
+
+<section
+  class={`content-section ${alignClass} ${compact ? 'compact' : ''}`}
+  data-module-id={module.id}
+  data-align={module.align}
+  data-order={module.order}
+  style={`--module-bg:${module.background}; --module-text:${module.textColor}; --module-accent:${module.accent};`}
+>
+  <div class="window-box">
+    <div class="window-header">
+      <span data-field="label">{module.label}</span>
+      <button class="close-btn" type="button">X</button>
+    </div>
+    <div class="window-content">
+      {module.icon ? <div class="icon-placeholder" data-field="icon">{module.icon}</div> : null}
+      <h1 data-field="title">{module.title}</h1>
+      <p class="module-body" data-field="body">{module.body}</p>
+      {module.primaryAction || module.secondaryAction ? (
+        <div class="action-buttons">
+          {module.primaryAction ? <button class="neo-btn" type="button" data-field="primaryAction">{module.primaryAction}</button> : null}
+          {module.secondaryAction ? <button class="neo-btn alert" type="button" data-field="secondaryAction">{module.secondaryAction}</button> : null}
+        </div>
+      ) : null}
+      {module.progressLabel ? (
+        <div class="progress-bar-container">
+          <span class="progress-label" data-field="progressLabel">{module.progressLabel}</span>
+          <div class="progress-bar">
+            <div class="progress-fill" data-field="progressFill" style={`width: ${module.progressValue ?? 0}%`}></div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  </div>
+  {module.banner ? <div class="interactive-banner"><marquee scrollamount="10" data-field="banner">{module.banner}</marquee></div> : null}
+</section>

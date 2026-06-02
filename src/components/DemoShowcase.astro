@@ -1,0 +1,22 @@
+---
+import ModuleSection from './ModuleSection.astro';
+import { cloneModules, sortModules, storageKey } from '../data/modules.js';
+
+const { modules = cloneModules(), frameDirectory = '/frames/', frameCount = 130 } = Astro.props;
+const orderedModules = sortModules(modules);
+---
+
+<div class="hero-shell" data-demo-showcase data-frame-directory={frameDirectory} data-frame-count={frameCount}>
+  <div class="stars-bg"></div>
+  <canvas id="cat-canvas" aria-hidden="true"></canvas>
+
+  <div class="scroll-container" id="scroll-container">
+    {orderedModules.map(module => <ModuleSection module={module} />)}
+  </div>
+</div>
+
+<script>
+  import { initDemoShowcase } from '../scripts/demoShowcase.js';
+
+  initDemoShowcase();
+</script>

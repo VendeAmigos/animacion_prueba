@@ -1,0 +1,26 @@
+---
+import { getProductCategoryLabel } from '../data/products.js';
+
+const { product, compact = false } = Astro.props;
+const categoryLabel = product.categoryLabel ?? getProductCategoryLabel(product.category);
+---
+
+<article
+  class={`product-card ${compact ? 'compact' : ''}`}
+  data-product-id={product.id}
+  data-product-category={product.category}
+  style={`--product-bg:${product.background}; --product-text:${product.textColor}; --product-accent:${product.accent};`}
+>
+  <div class="product-card__media">
+    <img data-field="image" src={product.image} alt={product.imageAlt} loading="lazy" />
+    <span class="product-chip" data-field="badge">{product.badge}</span>
+  </div>
+  <div class="product-card__body">
+    <div class="product-card__meta">
+      <span data-field="category">{categoryLabel}</span>
+      <span data-field="price">{product.price}</span>
+    </div>
+    <h3 data-field="name">{product.name}</h3>
+    <p data-field="description">{product.description}</p>
+  </div>
+</article>

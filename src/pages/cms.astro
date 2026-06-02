@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CmsStudio from '../components/CmsStudio.astro';
+import { cloneModules } from '../data/modules.js';
+---
+
+<BaseLayout title="CMS | NekoCloud" description="Panel para editar módulos, colores, posición y texto">
+  <CmsStudio modules={cloneModules()} />
+</BaseLayout>

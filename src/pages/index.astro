@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DemoShowcase from '../components/DemoShowcase.astro';
+import ProductGallery from '../components/ProductGallery.astro';
+import { cloneModules } from '../data/modules.js';
+import { cloneProducts } from '../data/products.js';
+---
+
+<BaseLayout title="NekoCloud | Demo" description="Página principal con animación y módulos editables">
+  <DemoShowcase modules={cloneModules()} />
+  <ProductGallery products={cloneProducts()} />
+</BaseLayout>

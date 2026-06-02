@@ -1,0 +1,25 @@
+---
+import '../styles/global.css';
+import NavBar from '../components/NavBar.astro';
+
+const { title = 'NekoCloud', description = 'Demo y CMS editables para la animación web' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <NavBar />
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>

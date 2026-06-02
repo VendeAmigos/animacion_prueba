@@ -1,0 +1,58 @@
+---
+import { cloneProducts, sortProducts, getProductCategories, productStorageKey } from '../data/products.js';
+
+const { products = cloneProducts(), compact = false } = Astro.props;
+const orderedProducts = sortProducts(products);
+const categories = getProductCategories(orderedProducts);
+---
+
+<section class={`product-gallery-shell ${compact ? 'compact' : ''}`} data-product-gallery data-product-storage-key={productStorageKey} data-compact={compact}>
+  <script type="application/json" data-product-source set:html={JSON.stringify(orderedProducts)}></script>
+
+  <div class="section-heading">
+    <div>
+      <span class="eyebrow">Productos</span>
+      <h2>Galería de tecnología</h2>
+      <p>Filtra por categoría y explora productos editables desde el CMS.</p>
+    </div>
+  </div>
+
+  <div class="product-filters" data-product-filters>
+    <button type="button" class="filter-pill is-active" data-filter="all">Todas</button>
+    {categories.map(category => (
+      <button type="button" class="filter-pill" data-filter={category}>{category}</button>
+    ))}
+  </div>
+
+  <div class="product-grid" data-product-grid>
+    {orderedProducts.map(product => (
+      <article
+        class="product-card"
+        data-product-card
+        data-product-id={product.id}
+        data-category={product.category}
+        style={`--product-bg:${product.background}; --product-text:${product.textColor}; --product-accent:${product.accent};`}
+      >
+        <div class="product-card__media">
+          <img data-field="image" src={product.image} alt={product.imageAlt} loading="lazy" />
+          <span class="product-chip" data-field="badge">{product.badge}</span>
+        </div>
+        <div class="product-card__body">
+          <div class="product-card__meta">
+            <span data-field="category">{product.category}</span>
+            <span data-field="price">{product.price}</span>
+          </div>
+          <h3 data-field="name">{product.name}</h3>
+          <p data-field="description">{product.description}</p>
+          <button class="neo-btn product-cta" type="button">Ver detalle</button>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script>
+  import { initProductGallery } from '../scripts/productGallery.js';
+
+  initProductGallery();
+</script>

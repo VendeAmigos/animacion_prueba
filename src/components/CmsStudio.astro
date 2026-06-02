@@ -1,0 +1,504 @@
+---
+import ModuleSection from './ModuleSection.astro';
+import { cloneModules, sortModules, storageKey } from '../data/modules.js';
+import { cloneProducts, getProductCategories, productStorageKey, sortProducts } from '../data/products.js';
+
+const { modules = cloneModules(), products = cloneProducts() } = Astro.props;
+const orderedModules = sortModules(modules);
+const orderedProducts = sortProducts(products);
+const productCategories = getProductCategories(orderedProducts);
+---
+
+<section class="cms-shell">
+  <div class="cms-layout">
+    <aside class="cms-sidebar">
+      <div class="cms-sidebar-card">
+        <span class="eyebrow">CMS</span>
+        <h1>Panel de control</h1>
+        <p>Salta entre módulos y productos, y encuentra rápido cada campo editable.</p>
+      </div>
+
+      <nav class="cms-side-nav" aria-label="Secciones del CMS">
+        <a href="#cms-modules">Módulos</a>
+        {orderedModules.map(module => <a href={`#module-${module.id}`}>{module.label}</a>)}
+        <a href="#cms-products">Productos</a>
+        {orderedProducts.map(product => <a href={`#product-${product.id}`}>{product.name}</a>)}
+        <a href="#cms-preview">Vista previa</a>
+      </nav>
+    </aside>
+
+    <div class="cms-content">
+      <div class="cms-intro">
+        <span class="eyebrow">CMS</span>
+        <h1>Editar contenido</h1>
+        <p>Modifica texto, colores, posición, orden y categorías. Los cambios se guardan en el navegador y se reflejan en la demo.</p>
+      </div>
+
+      <section class="cms-section" id="cms-modules">
+        <div class="cms-section-head">
+          <div>
+            <span class="eyebrow">Sección 01</span>
+            <h2>Módulos de la home</h2>
+          </div>
+          <p>Edita cada bloque visual principal.</p>
+        </div>
+
+        <div class="cms-grid">
+          <div class="cms-editor-column">
+            {orderedModules.map(module => (
+              <form class="module-editor" id={`module-${module.id}`} data-module-form data-module-id={module.id}>
+          <div class="module-editor-head">
+            <div>
+              <span class="eyebrow">{module.label}</span>
+              <h2>{module.title}</h2>
+            </div>
+            <span class="module-order">Orden {module.order}</span>
+          </div>
+
+          <label>
+            Título
+            <input type="text" name="title" value={module.title} />
+          </label>
+
+          <label>
+            Texto
+            <textarea name="body" rows="4">{module.body}</textarea>
+          </label>
+
+          <div class="module-row">
+            <label>
+              Label
+              <input type="text" name="label" value={module.label} />
+            </label>
+
+            <label>
+              Posición
+              <select name="align" value={module.align}>
+                <option value="left">Izquierda</option>
+                <option value="center">Centro</option>
+                <option value="right">Derecha</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="module-row">
+            <label>
+              Orden
+              <input type="number" name="order" min="1" step="1" value={module.order} />
+            </label>
+
+            <label>
+              Icono
+              <input type="text" name="icon" value={module.icon} />
+            </label>
+          </div>
+
+          <div class="module-row">
+            <label>
+              Acción 1
+              <input type="text" name="primaryAction" value={module.primaryAction} />
+            </label>
+
+            <label>
+              Acción 2
+              <input type="text" name="secondaryAction" value={module.secondaryAction} />
+            </label>
+          </div>
+
+          <label>
+            Banner
+            <textarea name="banner" rows="2">{module.banner}</textarea>
+          </label>
+
+          <label>
+            Progreso
+            <input type="text" name="progressLabel" value={module.progressLabel} />
+          </label>
+
+          <div class="module-row">
+            <label>
+              Valor progreso
+              <input type="number" name="progressValue" min="0" max="100" step="1" value={module.progressValue} />
+            </label>
+
+            <label>
+              Color texto
+              <input type="color" name="textColor" value={module.textColor} />
+            </label>
+          </div>
+
+          <div class="module-row">
+            <label>
+              Color fondo
+              <input type="color" name="background" value={module.background} />
+            </label>
+
+            <label>
+              Color acento
+              <input type="color" name="accent" value={module.accent} />
+            </label>
+          </div>
+              </form>
+            ))}
+
+            <div class="cms-actions">
+              <button type="button" class="neo-btn" data-action="save">Guardar cambios</button>
+              <button type="button" class="neo-btn alert" data-action="reset">Restaurar original</button>
+            </div>
+          </div>
+
+          <aside class="cms-preview-column" id="cms-preview">
+            <div class="preview-panel">
+              <div class="preview-head">
+                <span class="eyebrow">Vista previa</span>
+                <p>Así se verán los módulos en la demo.</p>
+              </div>
+              <div class="preview-stack" data-preview-stack>
+                {orderedModules.map(module => <ModuleSection module={module} compact={true} />)}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="cms-section" id="cms-products">
+        <div class="cms-section-head">
+          <div>
+            <span class="eyebrow">Sección 02</span>
+            <h2>Galería de productos</h2>
+          </div>
+          <p>Define categorías, imágenes, precios y orden de los productos.</p>
+        </div>
+
+        <div class="cms-grid products-grid">
+          <div class="cms-editor-column">
+            <div class="category-strip">
+              <span class="eyebrow">Categorías detectadas</span>
+              <div class="category-pills">
+                {productCategories.map(category => <span class="category-pill">{category}</span>)}
+              </div>
+            </div>
+
+            {orderedProducts.map(product => (
+              <form class="product-editor" id={`product-${product.id}`} data-product-form data-product-id={product.id}>
+                <div class="module-editor-head">
+                  <div>
+                    <span class="eyebrow">{product.category}</span>
+                    <h2>{product.name}</h2>
+                  </div>
+                  <span class="module-order">Orden {product.order}</span>
+                </div>
+
+                <label>
+                  Nombre
+                  <input type="text" name="name" value={product.name} />
+                </label>
+
+                <label>
+                  Descripción
+                  <textarea name="description" rows="3">{product.description}</textarea>
+                </label>
+
+                <div class="module-row">
+                  <label>
+                    Categoría
+                    <input type="text" name="category" list="product-categories" value={product.category} />
+                  </label>
+
+                  <label>
+                    Orden
+                    <input type="number" name="order" min="1" step="1" value={product.order} />
+                  </label>
+                </div>
+
+                <div class="module-row">
+                  <label>
+                    Precio
+                    <input type="text" name="price" value={product.price} />
+                  </label>
+
+                  <label>
+                    Insignia
+                    <input type="text" name="badge" value={product.badge} />
+                  </label>
+                </div>
+
+                <label>
+                  Imagen tecnológica
+                  <input type="url" name="image" value={product.image} />
+                </label>
+
+                <div class="module-row">
+                  <label>
+                    Color texto
+                    <input type="color" name="textColor" value={product.textColor} />
+                  </label>
+
+                  <label>
+                    Color fondo
+                    <input type="color" name="background" value={product.background} />
+                  </label>
+                </div>
+
+                <label>
+                  Color acento
+                  <input type="color" name="accent" value={product.accent} />
+                </label>
+              </form>
+            ))}
+          </div>
+
+          <aside class="cms-preview-column">
+            <div class="preview-panel">
+              <div class="preview-head">
+                <span class="eyebrow">Vista previa productos</span>
+                <p>Filtrado y tarjetas tal como se verán en la home.</p>
+              </div>
+              <div class="preview-stack product-preview-stack" data-product-preview-stack>
+                {orderedProducts.map(product => (
+                  <article class="product-card compact" data-product-preview data-product-id={product.id} data-category={product.category} style={`--product-bg:${product.background}; --product-text:${product.textColor}; --product-accent:${product.accent};`}>
+                    <div class="product-card-image-wrap">
+                      <img class="product-card-image" src={product.image} alt={product.name} loading="lazy" />
+                      <span class="product-badge" data-field="badge">{product.badge}</span>
+                    </div>
+                    <div class="product-card-body">
+                      <div class="product-card-meta">
+                        <span class="product-category" data-field="category">{product.category}</span>
+                        <span class="product-price" data-field="price">{product.price}</span>
+                      </div>
+                      <h3 data-field="name">{product.name}</h3>
+                      <p data-field="description">{product.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <datalist id="product-categories">
+          {productCategories.map(category => <option value={category} />)}
+        </datalist>
+      </section>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ storageKey, modules, productStorageKey, products }}>
+  const defaultModules = modules;
+  const defaultProducts = products;
+  const formNodes = Array.from(document.querySelectorAll('[data-module-form]'));
+  const productFormNodes = Array.from(document.querySelectorAll('[data-product-form]'));
+  const previewStack = document.querySelector('[data-preview-stack]');
+  const productPreviewStack = document.querySelector('[data-product-preview-stack]');
+
+  function readForm(form) {
+    const data = new FormData(form);
+    return {
+      id: form.dataset.moduleId,
+      order: Number(data.get('order')) || 0,
+      align: data.get('align') || 'left',
+      label: String(data.get('label') || ''),
+      title: String(data.get('title') || ''),
+      body: String(data.get('body') || ''),
+      primaryAction: String(data.get('primaryAction') || ''),
+      secondaryAction: String(data.get('secondaryAction') || ''),
+      banner: String(data.get('banner') || ''),
+      icon: String(data.get('icon') || ''),
+      progressLabel: String(data.get('progressLabel') || ''),
+      progressValue: Number(data.get('progressValue')) || 0,
+      accent: String(data.get('accent') || '#ffffff'),
+      background: String(data.get('background') || '#000000'),
+      textColor: String(data.get('textColor') || '#ffffff')
+    };
+  }
+
+  function readProductForm(form) {
+    const data = new FormData(form);
+    return {
+      id: form.dataset.productId,
+      order: Number(data.get('order')) || 0,
+      category: String(data.get('category') || ''),
+      name: String(data.get('name') || ''),
+      description: String(data.get('description') || ''),
+      badge: String(data.get('badge') || ''),
+      price: String(data.get('price') || ''),
+      image: String(data.get('image') || ''),
+      accent: String(data.get('accent') || '#ffffff'),
+      background: String(data.get('background') || '#000000'),
+      textColor: String(data.get('textColor') || '#ffffff')
+    };
+  }
+
+  function getStateFromForms() {
+    return formNodes.map(readForm);
+  }
+
+  function setFormValues(module) {
+    const form = formNodes.find(node => node.dataset.moduleId === module.id);
+    if (!form) return;
+
+    Object.entries(module).forEach(([key, value]) => {
+      const field = form.elements.namedItem(key);
+      if (!field) return;
+      field.value = value;
+    });
+  }
+
+  function setProductFormValues(product) {
+    const form = productFormNodes.find(node => node.dataset.productId === product.id);
+    if (!form) return;
+
+    Object.entries(product).forEach(([key, value]) => {
+      const field = form.elements.namedItem(key);
+      if (!field) return;
+      field.value = value;
+    });
+  }
+
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(storageKey);
+      if (!raw) return defaultModules;
+      const parsed = JSON.parse(raw);
+      return defaultModules.map(module => {
+        const stored = parsed.find(entry => entry.id === module.id);
+        return stored ? { ...module, ...stored } : module;
+      });
+    } catch {
+      return defaultModules;
+    }
+  }
+
+  function loadProductState() {
+    try {
+      const raw = window.localStorage.getItem(productStorageKey);
+      if (!raw) return defaultProducts;
+      const parsed = JSON.parse(raw);
+      return defaultProducts.map(product => {
+        const stored = parsed.find(entry => entry.id === product.id);
+        return stored ? { ...product, ...stored } : product;
+      });
+    } catch {
+      return defaultProducts;
+    }
+  }
+
+  function renderPreview(state) {
+    const sorted = [...state].sort((left, right) => Number(left.order ?? 0) - Number(right.order ?? 0));
+    const sections = Array.from(previewStack.querySelectorAll('[data-module-id]'));
+
+    sorted.forEach(module => {
+      const section = sections.find(node => node.dataset.moduleId === module.id);
+      if (!section) return;
+
+      section.dataset.align = module.align;
+      section.style.setProperty('--module-bg', module.background);
+      section.style.setProperty('--module-text', module.textColor);
+      section.style.setProperty('--module-accent', module.accent);
+
+      const label = section.querySelector('[data-field="label"]');
+      const title = section.querySelector('[data-field="title"]');
+      const body = section.querySelector('[data-field="body"]');
+      const icon = section.querySelector('[data-field="icon"]');
+      const primaryAction = section.querySelector('[data-field="primaryAction"]');
+      const secondaryAction = section.querySelector('[data-field="secondaryAction"]');
+      const banner = section.querySelector('[data-field="banner"]');
+      const progressLabel = section.querySelector('[data-field="progressLabel"]');
+      const progressFill = section.querySelector('[data-field="progressFill"]');
+
+      if (label) label.textContent = module.label;
+      if (title) title.textContent = module.title;
+      if (body) body.textContent = module.body;
+      if (icon) icon.textContent = module.icon;
+      if (primaryAction) primaryAction.textContent = module.primaryAction;
+      if (secondaryAction) secondaryAction.textContent = module.secondaryAction;
+      if (banner) banner.textContent = module.banner;
+      if (progressLabel) progressLabel.textContent = module.progressLabel;
+      if (progressFill) progressFill.style.width = `${module.progressValue ?? 0}%`;
+    });
+
+    const orderedSections = sorted
+      .map(module => sections.find(section => section.dataset.moduleId === module.id))
+      .filter(Boolean);
+
+    orderedSections.forEach(section => previewStack.appendChild(section));
+  }
+
+  function renderProductPreview(state) {
+    const sorted = [...state].sort((left, right) => Number(left.order ?? 0) - Number(right.order ?? 0));
+    const cards = Array.from(productPreviewStack.querySelectorAll('[data-product-preview]'));
+
+    sorted.forEach(product => {
+      const card = cards.find(node => node.dataset.productId === product.id);
+      if (!card) return;
+
+      card.dataset.category = product.category;
+      card.style.setProperty('--product-bg', product.background);
+      card.style.setProperty('--product-text', product.textColor);
+      card.style.setProperty('--product-accent', product.accent);
+
+      const image = card.querySelector('.product-card-image');
+      const badge = card.querySelector('[data-field="badge"]');
+      const category = card.querySelector('[data-field="category"]');
+      const price = card.querySelector('[data-field="price"]');
+      const name = card.querySelector('[data-field="name"]');
+      const description = card.querySelector('[data-field="description"]');
+
+      if (image) image.src = product.image;
+      if (image) image.alt = product.name;
+      if (badge) badge.textContent = product.badge;
+      if (category) category.textContent = product.category;
+      if (price) price.textContent = product.price;
+      if (name) name.textContent = product.name;
+      if (description) description.textContent = product.description;
+    });
+
+    const orderedCards = sorted
+      .map(product => cards.find(card => card.dataset.productId === product.id))
+      .filter(Boolean);
+
+    orderedCards.forEach(card => productPreviewStack.appendChild(card));
+  }
+
+  function syncUI() {
+    const state = getStateFromForms();
+    const productState = getProductStateFromForms();
+    renderPreview(state);
+    renderProductPreview(productState);
+    return { modules: state, products: productState };
+  }
+
+  function getProductStateFromForms() {
+    return productFormNodes.map(readProductForm);
+  }
+
+  function hydrate() {
+    const state = loadState();
+    const productState = loadProductState();
+    state.forEach(setFormValues);
+    productState.forEach(setProductFormValues);
+    renderPreview(state);
+    renderProductPreview(productState);
+  }
+
+  formNodes.forEach(form => {
+    form.addEventListener('input', () => {
+      syncUI();
+    });
+  });
+
+  document.querySelector('[data-action="save"]').addEventListener('click', () => {
+    const result = syncUI();
+    window.localStorage.setItem(storageKey, JSON.stringify(result.modules));
+    window.localStorage.setItem(productStorageKey, JSON.stringify(result.products));
+  });
+
+  document.querySelector('[data-action="reset"]').addEventListener('click', () => {
+    window.localStorage.removeItem(storageKey);
+    window.localStorage.removeItem(productStorageKey);
+    window.location.reload();
+  });
+
+  hydrate();
+</script>
