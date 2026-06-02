@@ -1,0 +1,369 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Xeethra Expociencias — Descargar PDF" description="Descarga el documento oficial de Xeethra Expociencias en formato PDF.">
+
+  <section class="download-hero">
+    <div class="download-glow"></div>
+    <div class="download-card">
+      <div class="card-shimmer"></div>
+
+      <!-- File icon -->
+      <div class="file-icon-wrap">
+        <svg class="file-icon" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 4C4 1.79086 5.79086 0 8 0H40L60 20V76C60 78.2091 58.2091 80 56 80H8C5.79086 80 4 78.2091 4 76V4Z" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+          <path d="M40 0L60 20H44C41.7909 20 40 18.2091 40 16V0Z" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+          <text x="32" y="54" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="14" font-weight="700" font-family="Space Mono, monospace">PDF</text>
+        </svg>
+        <div class="file-pulse"></div>
+      </div>
+
+      <span class="download-eyebrow">Documento Oficial</span>
+      <h1 class="download-title">Xeethra<br>Expociencias</h1>
+      <p class="download-desc">Descarga el documento completo del proyecto Xeethra Expociencias en formato PDF.</p>
+
+      <a
+        id="download-btn"
+        href="/xeethra-expociencias.pdf"
+        download="Xeethra_Expociencias.pdf"
+        class="download-btn"
+      >
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Descargar PDF</span>
+      </a>
+
+      <div class="file-meta">
+        <span class="meta-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg>
+          PDF
+        </span>
+        <span class="meta-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Temporal
+        </span>
+      </div>
+    </div>
+
+    <!-- Floating particles -->
+    <div class="particles" aria-hidden="true">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+      <span class="particle p4"></span>
+      <span class="particle p5"></span>
+      <span class="particle p6"></span>
+    </div>
+  </section>
+
+</BaseLayout>
+
+<style>
+  /* ── Hero section ─────────────────────────────── */
+  .download-hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 4rem 1.5rem;
+    overflow: hidden;
+  }
+
+  /* Ambient glow */
+  .download-glow {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(
+      circle,
+      rgba(120, 80, 255, 0.18) 0%,
+      rgba(0, 200, 255, 0.08) 40%,
+      transparent 70%
+    );
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: glow-breathe 6s ease-in-out infinite;
+  }
+
+  @keyframes glow-breathe {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+
+  /* ── Card ──────────────────────────────────────── */
+  .download-card {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 480px;
+    width: 100%;
+    padding: 3rem 2.5rem;
+    background: rgba(10, 10, 14, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.04),
+      0 30px 80px rgba(0, 0, 0, 0.6),
+      0 0 120px rgba(120, 80, 255, 0.06);
+    backdrop-filter: blur(24px);
+    overflow: hidden;
+    animation: card-enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes card-enter {
+    from { opacity: 0; translate: 0 40px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  /* Shimmer sweep */
+  .card-shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      transparent 40%,
+      rgba(255, 255, 255, 0.04) 45%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.04) 55%,
+      transparent 60%
+    );
+    background-size: 300% 100%;
+    animation: shimmer-sweep 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes shimmer-sweep {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ── File icon ─────────────────────────────────── */
+  .file-icon-wrap {
+    position: relative;
+    width: 80px;
+    height: 100px;
+    margin-bottom: 1.5rem;
+    animation: float-icon 4s ease-in-out infinite;
+  }
+
+  @keyframes float-icon {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+  }
+
+  .file-icon {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 20px rgba(120, 80, 255, 0.3));
+  }
+
+  .file-pulse {
+    position: absolute;
+    inset: -12px;
+    border-radius: 20px;
+    background: radial-gradient(
+      circle,
+      rgba(120, 80, 255, 0.15),
+      transparent 70%
+    );
+    animation: pulse-ring 3s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.5; scale: 0.95; }
+    50% { opacity: 1; scale: 1.1; }
+  }
+
+  /* ── Typography ────────────────────────────────── */
+  .download-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 0.75rem;
+    animation: fade-up 0.8s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .download-title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 1rem;
+    background: linear-gradient(135deg, #ffffff 30%, rgba(180, 160, 255, 0.85));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fade-up 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .download-desc {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 2rem;
+    max-width: 360px;
+    animation: fade-up 0.8s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; translate: 0 16px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+
+  /* ── Download button ───────────────────────────── */
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1rem 2rem;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(120, 80, 255, 0.25), rgba(0, 200, 255, 0.12));
+    color: #fff;
+    font-weight: 700;
+    font-size: 1rem;
+    font-family: inherit;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+    animation: fade-up 0.8s 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .download-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(120, 80, 255, 0.5), rgba(0, 200, 255, 0.3));
+    opacity: 0;
+    transition: opacity 0.35s;
+    border-radius: inherit;
+  }
+
+  .download-btn:hover {
+    border-color: rgba(120, 80, 255, 0.6);
+    box-shadow: 0 0 30px rgba(120, 80, 255, 0.25), 0 0 60px rgba(0, 200, 255, 0.1);
+    scale: 1.04;
+  }
+
+  .download-btn:hover::before {
+    opacity: 1;
+  }
+
+  .download-btn:active {
+    scale: 0.97;
+  }
+
+  .btn-icon,
+  .download-btn span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-icon {
+    width: 22px;
+    height: 22px;
+    transition: translate 0.3s;
+  }
+
+  .download-btn:hover .btn-icon {
+    translate: 0 3px;
+    animation: bounce-down 0.6s ease-in-out infinite;
+  }
+
+  @keyframes bounce-down {
+    0%, 100% { translate: 0 2px; }
+    50% { translate: 0 6px; }
+  }
+
+  /* ── File meta chips ───────────────────────────── */
+  .file-meta {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+    animation: fade-up 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .meta-chip svg {
+    opacity: 0.5;
+  }
+
+  /* ── Floating particles ────────────────────────── */
+  .particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .p1 { top: 15%; left: 10%; animation: drift 8s ease-in-out infinite; }
+  .p2 { top: 25%; right: 15%; animation: drift 10s 1s ease-in-out infinite; background: rgba(120, 80, 255, 0.35); width: 6px; height: 6px; }
+  .p3 { bottom: 30%; left: 20%; animation: drift 9s 2s ease-in-out infinite; }
+  .p4 { bottom: 20%; right: 10%; animation: drift 7s 0.5s ease-in-out infinite; background: rgba(0, 200, 255, 0.3); width: 5px; height: 5px; }
+  .p5 { top: 50%; left: 5%; animation: drift 11s 3s ease-in-out infinite; width: 3px; height: 3px; }
+  .p6 { top: 40%; right: 8%; animation: drift 8.5s 1.5s ease-in-out infinite; background: rgba(120, 80, 255, 0.2); }
+
+  @keyframes drift {
+    0%, 100% { translate: 0 0; opacity: 0.3; }
+    25% { translate: 15px -20px; opacity: 0.7; }
+    50% { translate: -10px -35px; opacity: 0.5; }
+    75% { translate: 20px -15px; opacity: 0.8; }
+  }
+
+  /* ── Responsive ────────────────────────────────── */
+  @media (max-width: 520px) {
+    .download-card {
+      padding: 2.5rem 1.5rem;
+      border-radius: 24px;
+    }
+
+    .file-icon-wrap {
+      width: 64px;
+      height: 80px;
+    }
+
+    .download-btn {
+      padding: 0.85rem 1.5rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>
